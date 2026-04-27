@@ -640,10 +640,10 @@
         const messages = extractConversationMessages(convData, options);
         const attachments = includeAttachments ? collectConversationAttachments(convData) : [];
         if (messages.length === 0) {
-            const lines = ['# Conversation', 'No visible user or assistant messages were exported.'];
+            const lines = ['#### Conversation', 'No visible user or assistant messages were exported.'];
             if (attachments.length > 0) {
                 lines.push('');
-                lines.push('## Attachments');
+                lines.push('#### Attachments');
                 attachments.forEach(attachment => {
                     lines.push(`- [${attachment._filename}](./${getConversationBaseFilename(convData)}_attachments/${attachment._filename})`);
                 });
@@ -653,7 +653,7 @@
 
         const mdLines = [];
         messages.forEach(msg => {
-            const roleLabel = msg.role === 'user' ? '# User' : '# Assistant';
+            const roleLabel = msg.role === 'user' ? '#### User' : '#### Assistant';
             mdLines.push(roleLabel);
             mdLines.push(msg.content);
             if (Array.isArray(msg.footnotes) && msg.footnotes.length > 0) {
@@ -671,7 +671,7 @@
         });
 
         if (attachments.length > 0) {
-            mdLines.push('## Attachments');
+            mdLines.push('#### Attachments');
             attachments.forEach(attachment => {
                 mdLines.push(`- [${attachment._filename}](./${getConversationBaseFilename(convData)}_attachments/${attachment._filename})`);
             });
